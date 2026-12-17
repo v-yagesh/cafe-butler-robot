@@ -1,14 +1,34 @@
 # Café Butler – ROS 2 Based Autonomous Café Delivery Robot
 
-A ROS 2-based autonomous café delivery robot simulation prototype designed to automate food ordering, kitchen coordination, and table-side delivery using mobile robot navigation.
+A ROS 2-based autonomous café delivery robot simulation prototype designed to automate food ordering, kitchen coordination, and table-side delivery using autonomous mobile robot navigation.
 
 ## Project Overview
 
-Café Butler is a simulation-based autonomous delivery system developed using **ROS 2 Humble, Gazebo, and Nav2**. The system allows customers to place food orders through a touchscreen interface, enables kitchen staff to manage and confirm orders, and coordinates autonomous robot navigation to deliver orders to designated tables.
+Café Butler is a simulation-based autonomous delivery system developed using **ROS 2 Humble, Gazebo, and Nav2**.
+
+The system allows customers to place food orders through a touchscreen interface, enables kitchen staff to manage and confirm orders, and coordinates autonomous robot navigation to deliver orders to designated tables.
 
 The project integrates robot simulation, autonomous navigation, order management, and graphical user interfaces into a single workflow.
 
 **Note:** This project is a simulation prototype. The robot and café environment use simplified 3D models. Physical robot fabrication and real-world deployment are outside the current project scope.
+
+## Project Demonstration
+
+### 1. Customer Ordering and Kitchen Dashboard
+
+![Customer Ordering and Kitchen Dashboard](<images/Screenshot from 2026-12-12 22-53-15.webp>)
+
+### 2. Multiple Order Delivery
+
+![Multiple Order Delivery](<images/Screenshot from 2026-12-13 00-00-11.webp>)
+
+### 3. Café Map and Navigation using RViz2
+
+![Café Map and Navigation](<images/Screenshot from 2026-12-13 09-51-58.webp>)
+
+### 4. Customer Table Selection and Kitchen Dashboard
+
+![Customer Table Selection and Kitchen Dashboard](<images/Screenshot from 2026-12-13 10-38-42.webp>)
 
 ## Key Features
 
@@ -33,8 +53,6 @@ The project integrates robot simulation, autonomous navigation, order management
 8. The robot proceeds with remaining deliveries or returns to its home position.
 
 ## System Architecture
-
-The project consists of the following major components:
 
 | Component | Responsibility |
 |---|---|
@@ -73,6 +91,12 @@ cafe-butler-robot/
 │   ├── cafe_locations.yaml
 │   └── cafe_orders.json
 │
+├── images/
+│   ├── Screenshot from 2026-12-12 22-53-15.webp
+│   ├── Screenshot from 2026-12-13 00-00-11.webp
+│   ├── Screenshot from 2026-12-13 09-51-58.webp
+│   └── Screenshot from 2026-12-13 10-38-42.webp
+│
 ├── launch/
 │   ├── cafe_butler.launch.py
 │   ├── display.launch.py
@@ -84,7 +108,6 @@ cafe-butler-robot/
 │   └── cafe_map.yaml
 │
 ├── meshes/
-│
 ├── rviz/
 │
 ├── scripts/
@@ -108,6 +131,7 @@ cafe-butler-robot/
 │
 ├── CMakeLists.txt
 ├── package.xml
+├── README.md
 ├── .gitignore
 └── LICENSE
 ```
@@ -130,57 +154,55 @@ The delivery workflow was tested using the following scenarios:
 
 - Ubuntu 22.04 LTS
 - ROS 2 Humble
-- Gazebo
+- Gazebo and required ROS-Gazebo integration packages
 - Nav2
 - AMCL
 - RViz2
 - Colcon build tools
 - Python 3
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/v-yagesh/cafe-butler-robot.git
-```
-
-### 2. Create a ROS 2 Workspace
+### 1. Create a ROS 2 Workspace
 
 ```bash
 mkdir -p ~/cafe_butler_ws/src
 cd ~/cafe_butler_ws/src
 ```
 
-### 3. Copy the Package
+### 2. Clone the Repository
 
-Place the cloned `cafe-butler-robot` package inside the workspace's `src` directory.
+```bash
+git clone https://github.com/v-yagesh/cafe-butler-robot.git
+```
 
-### 4. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 cd ~/cafe_butler_ws
+
+source /opt/ros/humble/setup.bash
+
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-### 5. Build the Package
+### 4. Build the Package
 
 ```bash
 colcon build --symlink-install
 ```
 
-### 6. Source the Workspace
+### 5. Source the Workspace
 
 ```bash
-source /opt/ros/humble/setup.bash
 source ~/cafe_butler_ws/install/setup.bash
 ```
 
-### 7. Launch the Simulation
+### 6. Launch the Simulation
 
 ```bash
 ros2 launch cafe_butler_description cafe_butler.launch.py
 ```
 
-**Note:** The launch command assumes the package dependencies are installed and the main launch file is configured to start the complete system. Additional GUI or process startup steps may be required depending on the launch configuration.
+**Note:** The launch command assumes all required dependencies are installed and the launch file is configured for the complete system. Additional GUI or process startup steps may be required depending on the launch configuration.
 
 ## Future Improvements
 
