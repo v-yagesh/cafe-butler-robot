@@ -12,23 +12,21 @@ The project integrates robot simulation, autonomous navigation, order management
 
 **Note:** This project is a simulation prototype. The robot and café environment use simplified 3D models. Physical robot fabrication and real-world deployment are outside the current project scope.
 
+
 ## Project Demonstration
 
-### 1. Customer Ordering and Kitchen Dashboard
+### 1. Customer Ordering and Delivery Status
+![Customer Ordering and Delivery](<images/Screenshot from 2026-12-13 00-00-11(1).webp>)
 
-![Customer Ordering and Kitchen Dashboard](<images/Screenshot from 2026-12-12 22-53-15.webp>)
+### 2. Customer Table Selection and Kitchen Dashboard
+![Table Selection and Kitchen Dashboard](<images/Screenshot from 2026-12-13 10-38-42(1).webp>)
 
-### 2. Multiple Order Delivery
+### 3. Café Map Visualization in RViz2
+![Café Map in RViz2](<images/Screenshot from 2026-12-11 21-06-05.webp>)
 
-![Multiple Order Delivery](<images/Screenshot from 2026-12-13 00-00-11.webp>)
+### 4. Customer Food Ordering Interface
+![Customer Food Ordering Interface](<images/image(7).webp>)
 
-### 3. Café Map and Navigation using RViz2
-
-![Café Map and Navigation](<images/Screenshot from 2026-12-13 09-51-58.webp>)
-
-### 4. Customer Table Selection and Kitchen Dashboard
-
-![Customer Table Selection and Kitchen Dashboard](<images/Screenshot from 2026-12-13 10-38-42.webp>)
 
 ## Key Features
 
