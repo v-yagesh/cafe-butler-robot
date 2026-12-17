@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+
+<robot name="cafe_butler"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Robot chassis and wheels -->
+    <xacro:include filename="Butler_core.xacro"/>
+
+    <!-- Gazebo wheel drive plugin -->
+    <xacro:include filename="gazebo_control.xacro"/>
+
+    <!-- LiDAR sensor -->
+    <xacro:include filename="lidar.xacro"/>
+
+    <!-- Camera sensor -->
+    <xacro:include filename="camera.xacro"/>
+
+    <!-- ros2_control is disabled initially -->
+    <!-- We will integrate it only if required -->
+
+</robot>
+

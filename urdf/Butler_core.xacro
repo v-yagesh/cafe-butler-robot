@@ -1,0 +1,334 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Include inertial macros -->
+    <xacro:include filename="inertial_macros.xacro"/>
+
+    <!-- Robot properties -->
+    <xacro:property name="wheel_mass" value="0.0864"/>
+
+    <!-- Materials -->
+    <material name="blue">
+        <color rgba="0 0.2 0.9 1"/>
+    </material>
+
+    <material name="gray">
+        <color rgba="0.1 0.1 0.1 1"/>
+    </material>
+
+    <material name="darkBlue">
+        <color rgba="0 0 0.1 1"/>
+    </material>
+
+
+    <!-- ================================= -->
+    <!-- GROUND REFERENCE FRAME            -->
+    <!-- ================================= -->
+
+    <link name="base_footprint"/>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="dummy_link"/>
+        <origin xyz="0 0 0.072" rpy="0 0 0"/>
+    </joint>
+
+    <link name="dummy_link"/>
+
+
+    <!-- ================================= -->
+    <!-- MAIN ROBOT CHASSIS                -->
+    <!-- ================================= -->
+
+    <link name="chassis">
+
+        <visual>
+            <geometry>
+                <box size="0.36 0.36 0.12"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="darkBlue"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <box size="0.36 0.36 0.12"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </collision>
+
+        <xacro:inertial_box
+            mass="0.173"
+            x="0.36"
+            y="0.36"
+            z="0.12">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_box>
+
+    </link>
+
+    <joint name="chassis_joint" type="fixed">
+        <parent link="dummy_link"/>
+        <child link="chassis"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="chassis">
+        <material>Gazebo/DarkMagentaTransparent</material>
+    </gazebo>
+
+
+    <!-- ================================= -->
+    <!-- LEFT BACK WHEEL (LB)              -->
+    <!-- ================================= -->
+
+    <link name="LB_wheel">
+
+        <visual>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="gray"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+        </collision>
+
+        <xacro:inertial_cylinder
+            mass="${wheel_mass}"
+            length="0.036"
+            radius="0.072">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_cylinder>
+
+    </link>
+
+    <joint name="LB_wheel_joint" type="continuous">
+        <parent link="chassis"/>
+        <child link="LB_wheel"/>
+        <origin xyz="-0.156 0.18 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 0 -1"/>
+    </joint>
+
+    <gazebo reference="LB_wheel">
+        <material>Gazebo/Black</material>
+        <mu1 value="0.8"/>
+        <mu2 value="0.8"/>
+    </gazebo>
+
+
+    <!-- ================================= -->
+    <!-- RIGHT BACK WHEEL (RB)             -->
+    <!-- ================================= -->
+
+    <link name="RB_wheel">
+
+        <visual>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="gray"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+        </collision>
+
+        <xacro:inertial_cylinder
+            mass="${wheel_mass}"
+            length="0.036"
+            radius="0.072">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_cylinder>
+
+    </link>
+
+    <joint name="RB_wheel_joint" type="continuous">
+        <parent link="chassis"/>
+        <child link="RB_wheel"/>
+        <origin xyz="-0.156 -0.18 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 0 -1"/>
+    </joint>
+
+    <gazebo reference="RB_wheel">
+        <material>Gazebo/Black</material>
+        <mu1 value="0.8"/>
+        <mu2 value="0.8"/>
+    </gazebo>
+
+
+    <!-- ================================= -->
+    <!-- LEFT FRONT WHEEL (LF)             -->
+    <!-- ================================= -->
+
+    <link name="LF_wheel">
+
+        <visual>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="gray"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+        </collision>
+
+        <xacro:inertial_cylinder
+            mass="${wheel_mass}"
+            length="0.036"
+            radius="0.072">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_cylinder>
+
+    </link>
+
+    <joint name="LF_wheel_joint" type="continuous">
+        <parent link="chassis"/>
+        <child link="LF_wheel"/>
+        <origin xyz="0.156 0.18 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 0 -1"/>
+    </joint>
+
+    <gazebo reference="LF_wheel">
+        <material>Gazebo/Black</material>
+        <mu1 value="0.8"/>
+        <mu2 value="0.8"/>
+    </gazebo>
+
+
+    <!-- ================================= -->
+    <!-- RIGHT FRONT WHEEL (RF)            -->
+    <!-- ================================= -->
+
+    <link name="RF_wheel">
+
+        <visual>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="gray"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <cylinder radius="0.072" length="0.036"/>
+            </geometry>
+        </collision>
+
+        <xacro:inertial_cylinder
+            mass="${wheel_mass}"
+            length="0.036"
+            radius="0.072">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_cylinder>
+
+    </link>
+
+    <joint name="RF_wheel_joint" type="continuous">
+        <parent link="chassis"/>
+        <child link="RF_wheel"/>
+        <origin xyz="0.156 -0.18 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 0 -1"/>
+    </joint>
+
+    <gazebo reference="RF_wheel">
+        <material>Gazebo/Black</material>
+        <mu1 value="0.8"/>
+        <mu2 value="0.8"/>
+    </gazebo>
+
+
+    <!-- ================================= -->
+    <!-- LIDAR SENSOR                      -->
+    <!-- ================================= -->
+
+    <link name="lidar">
+
+        <visual>
+            <geometry>
+                <cylinder radius="0.048" length="0.06"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="blue"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <cylinder radius="0.048" length="0.06"/>
+            </geometry>
+        </collision>
+
+        <xacro:inertial_cylinder
+            mass="0.173"
+            length="0.06"
+            radius="0.048">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_cylinder>
+
+    </link>
+
+    <joint name="lidar_joint" type="fixed">
+        <parent link="chassis"/>
+        <child link="lidar"/>
+        <origin xyz="0 0 0.09" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="lidar">
+        <material>Gazebo/Indigo</material>
+    </gazebo>
+
+
+    <!-- ================================= -->
+    <!-- CAMERA SENSOR                     -->
+    <!-- ================================= -->
+
+    <link name="camera">
+
+        <visual>
+            <geometry>
+                <box size="0.048 0.048 0.024"/>
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="blue"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <box size="0.048 0.048 0.024"/>
+            </geometry>
+        </collision>
+
+        <xacro:inertial_box
+            mass="0.0864"
+            x="0.048"
+            y="0.048"
+            z="0.024">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_box>
+
+    </link>
+
+    <joint name="camera_joint" type="fixed">
+        <parent link="chassis"/>
+        <child link="camera"/>
+        <origin xyz="0.144 0 0.072" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="camera">
+        <material>Gazebo/Indigo</material>
+    </gazebo>
+
+</robot>
+
